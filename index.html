@@ -505,8 +505,36 @@
   .wcta .wapply{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-size:16px;font-weight:800;letter-spacing:-.01em;color:#0a0c12;background:linear-gradient(180deg,#eef2f8,#d6ddea);border:1px solid rgba(188,206,234,.4);border-radius:14px;padding:16px 32px;transition:transform .2s,box-shadow .2s;box-shadow:0 14px 40px rgba(120,150,200,.14);}
   .wcta .wapply:hover{transform:translateY(-2px);box-shadow:0 20px 52px rgba(120,150,200,.24);}
   .wcta .wnote{display:block;margin-top:12px;font-size:12.5px;color:#7f8a9c;}
-  .wtt{margin:40px auto 0;max-width:560px;padding:10px;background:rgba(190,206,234,.04);border:1px solid rgba(188,206,234,.14);border-radius:20px;}
-  .wtt img{width:100%;height:auto;display:block;border-radius:12px;box-shadow:0 20px 50px rgba(0,0,0,.38);}
+  .ttt{margin:40px auto 0;max-width:640px;background:linear-gradient(180deg,#0c1017,#0a0d13);border:1px solid rgba(188,206,234,.14);border-radius:18px;padding:22px 18px 24px;box-shadow:0 24px 60px rgba(0,0,0,.34);}
+  .ttt-head{display:grid;grid-template-columns:48px 1fr 1fr;margin-bottom:8px;}
+  .ttt-head .d{text-align:center;padding-bottom:6px;}
+  .ttt-head .d b{display:block;font-size:15px;font-weight:800;color:#eef2f8;letter-spacing:.02em;}
+  .ttt-head .d small{font-size:10.5px;color:#8f9aad;font-weight:700;letter-spacing:.12em;}
+  .ttt-grid{position:relative;display:grid;grid-template-columns:48px 1fr 1fr;height:504px;}
+  .ttt-axis{position:relative;}
+  .ttt-axis span{position:absolute;right:9px;transform:translateY(-50%);font-size:11px;color:#6f7a8c;font-weight:600;white-space:nowrap;}
+  .ttt-lane{position:relative;border-left:1px solid rgba(188,206,234,.09);background:repeating-linear-gradient(to bottom,rgba(188,206,234,.07) 0,rgba(188,206,234,.07) 1px,transparent 1px,transparent 56px);}
+  .ttt-block{position:absolute;left:6px;right:6px;border-radius:12px;padding:12px 13px;overflow:hidden;color:#f3f6fb;}
+  .ttt-block.gm{background:linear-gradient(160deg,#3d4c6d,#33415c);border:1px solid rgba(188,206,234,.28);}
+  .ttt-block.su{background:linear-gradient(160deg,#171e2d,#10151f);border:1px solid rgba(188,206,234,.18);}
+  .ttt-block .tag{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.02em;padding:2px 9px;border-radius:999px;background:rgba(255,255,255,.15);color:#eef2f8;margin-bottom:7px;}
+  .ttt-block.su .tag{background:rgba(188,206,234,.16);color:#cdd6e4;}
+  .ttt-block h4{margin:0;font-size:14.5px;font-weight:800;line-height:1.32;letter-spacing:-.01em;word-break:keep-all;}
+  .ttt-block .tm{display:block;font-size:12.5px;font-weight:700;color:#cdd6e4;margin-top:4px;}
+  .ttt-block .mt{display:block;font-size:11.5px;color:#aab3c4;margin-top:3px;word-break:keep-all;}
+  .ttt-block .mx{position:absolute;right:12px;bottom:10px;font-size:12px;font-weight:800;letter-spacing:.1em;color:rgba(255,255,255,.26);}
+  @media(max-width:560px){
+    .ttt{padding:16px 11px 18px;}
+    .ttt-head{grid-template-columns:38px 1fr 1fr;}
+    .ttt-grid{grid-template-columns:38px 1fr 1fr;}
+    .ttt-block{left:4px;right:4px;padding:10px 10px;}
+    .ttt-block h4{font-size:12.5px;}
+    .ttt-block .tm{font-size:11px;}
+    .ttt-block .mt{font-size:10px;}
+    .ttt-block .tag{font-size:9.5px;padding:2px 7px;}
+    .ttt-block .mx{display:none;}
+    .ttt-axis span{font-size:10px;right:7px;}
+  }
   @media(max-width:760px){
     .wcta .wapply{width:100%;justify-content:center;}
     .wgrid{grid-template-columns:1fr;}
@@ -523,33 +551,54 @@
       <h2 class="sh wh">2027 MEXX 윈터스쿨,<br><b>겨울에 다음 한 학기를 끝냅니다.</b></h2>
       <p class="wsub"><span class="nb">예비 고2와 현 고2 대상,</span> <span class="nb">1월 개강.</span> <span class="nb">출제자의 시선으로,</span> <span class="nb">겨울방학 국어의 기준을 세웁니다.</span></p>
     </div>
-    <figure class="wtt rv">
-      <img src="assets/winter-timetable-v2.webp" width="1361" height="1303" loading="lazy" alt="2027 겨울방학 주간 시간표. 일요일 10시부터 13시 30분 현대문법, 14시부터 17시 30분 수능 정규반, 월요일 13시 30분부터 17시 현대문법."/>
-    </figure>
-    <div class="wgrid rv">
-      <div class="wcard">
-        <span class="wct">예비 고2 · 국문법 특강</span>
-        <h3>현대문법 (국문법 특강)</h3>
-        <span class="wtm">단과반 · 일 10:00–13:30<br>종합반 · 월 13:30–17:00<br>각 6회차</span>
-        <p class="wdesc">고2 「화법과 언어」는 <span class="nb">수능 공통 과목입니다.</span> 품사부터 음운까지 <span class="nb">개념 → 유형 → 워크북</span>으로, <span class="nb">한 번의 수업으로</span> 1학기 내신과 수능 문법까지 함께 대비합니다.</p>
-        <div class="wopen">1월 3일(일) · 4일(월) 개강</div>
+    <div class="ttt rv" role="img" aria-label="2027 겨울방학 주간 시간표. 일요일 10시부터 13시 30분 현대문법 단과반, 14시부터 17시 30분 수능 정규반. 월요일 13시 30분부터 17시 현대문법 종합반.">
+      <div class="ttt-head">
+        <span></span>
+        <div class="d"><b>일요일</b><small>SUN</small></div>
+        <div class="d"><b>월요일</b><small>MON</small></div>
       </div>
-      <div class="wcard">
-        <span class="wct">현 고2 · 수능 국어 · 겨울 1차</span>
-        <h3>수능 정규반 (고2)</h3>
-        <span class="wtm">일 14:00–17:30<br>4회차</span>
-        <p class="wdesc">감이 아닌 근거로 읽는 법부터. 문학과 독서의 출제 원리와 선지 판단 기준을 세우는 첫 수능 국어입니다.</p>
-        <div class="wopen">1월 3일(일) 개강</div>
-      </div>
-      <div class="wcard">
-        <span class="wct">현 고2 · 수능 국어 · 시즌2</span>
-        <h3>수능 정규반 시즌2 (고2)</h3>
-        <span class="wtm">일 14:00–17:30<br>4회차</span>
-        <p class="wdesc">현대시와 고전시가의 출제 관점과 독해 심화. 1차에 이어 겨울의 수능 국어를 완성합니다.</p>
-        <div class="wopen">1월 31일(일) 개강</div>
+      <div class="ttt-grid">
+        <div class="ttt-axis">
+          <span style="top:0">09:00</span>
+          <span style="top:56px">10:00</span>
+          <span style="top:112px">11:00</span>
+          <span style="top:168px">12:00</span>
+          <span style="top:224px">13:00</span>
+          <span style="top:280px">14:00</span>
+          <span style="top:336px">15:00</span>
+          <span style="top:392px">16:00</span>
+          <span style="top:448px">17:00</span>
+          <span style="top:504px">18:00</span>
+        </div>
+        <div class="ttt-lane">
+          <div class="ttt-block gm" style="top:56px;height:196px">
+            <span class="tag">단과반</span>
+            <h4>현대문법<br>(국문법 특강)</h4>
+            <span class="tm">10:00 – 13:30</span>
+            <span class="mt">예비 고2 · 6회 · 1/3 개강</span>
+            <span class="mx">MEXX</span>
+          </div>
+          <div class="ttt-block su" style="top:280px;height:196px">
+            <span class="tag">수능</span>
+            <h4>수능 정규반 (고2)</h4>
+            <span class="tm">14:00 – 17:30</span>
+            <span class="mt">현 고2 · 4회 · 1/3 개강</span>
+            <span class="mx">MEXX</span>
+          </div>
+        </div>
+        <div class="ttt-lane">
+          <div class="ttt-block gm" style="top:252px;height:196px">
+            <span class="tag">종합반</span>
+            <h4>현대문법<br>(국문법 특강)</h4>
+            <span class="tm">13:30 – 17:00</span>
+            <span class="mt">예비 고2 · 6회 · 1/4 개강</span>
+            <span class="mx">MEXX</span>
+          </div>
+        </div>
       </div>
     </div>
-    <p class="wsoon-lead rv">현대문법은 일요일 단과반과 월요일 종합반 중 선택해 들을 수 있습니다</p>
+    <p class="wsoon-lead rv">현대문법은 일요일 단과반, 월요일 종합반 중 편한 시간으로 선택</p>
+    <p class="wsoon-lead rv" style="margin-top:12px">수능 정규반은 1월 31일(일) 시즌2로 이어집니다</p>
     <div class="wcta rv">
       <a class="wapply" id="winterApply" href="https://mexx.megastudy.net/russel/campus_common/russel_danka/russel_danka_new.asp?idx=2576" target="_blank" rel="noopener" onclick="window.gtag&amp;&amp;gtag('event','winter_apply_click')">겨울방학 수강신청 →</a>
       <span class="wnote">MEXX 신청 페이지로 연결됩니다.</span>
