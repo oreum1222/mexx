@@ -77,6 +77,21 @@
 </div>
 </nav>
 
+<!-- 잠금 오버레이 -->
+<div id="lock" class="fixed inset-0 z-[60] bg-background/95 backdrop-blur flex items-center justify-center px-6">
+  <div class="w-full max-w-sm bg-surface-container-lowest border border-outline-variant rounded-2xl p-8 text-center">
+    <div class="w-14 h-14 mx-auto bg-secondary-fixed text-secondary rounded-2xl flex items-center justify-center mb-5"><span class="material-symbols-outlined text-[28px]">&#xe899;</span></div>
+    <h1 class="font-headline-md text-[20px] font-bold text-on-surface mb-1.5" id="lock-title">학습 자료실</h1>
+    <p class="font-body-md text-[14px] text-on-surface-variant mb-6">수강생용 비밀번호를 입력하면 열립니다.</p>
+    <form id="lock-form" autocomplete="off">
+      <input id="pw" type="password" inputmode="text" autocomplete="off" placeholder="비밀번호" class="w-full h-12 px-4 rounded-xl bg-surface-container border border-outline-variant text-on-surface text-center tracking-widest focus:border-secondary focus:ring-2 focus:ring-secondary/30 outline-none"/>
+      <p id="pw-err" class="text-[13px] text-red-400 mt-2 h-5"></p>
+      <button type="submit" id="pw-btn" class="w-full h-12 mt-2 bg-secondary text-on-secondary rounded-xl font-label-md font-bold hover:opacity-90 transition-all flex items-center justify-center gap-1.5"><span class="material-symbols-outlined text-[18px]">&#xe898;</span>열기</button>
+    </form>
+    <a href="students.html" class="inline-block mt-5 text-on-surface-variant text-[13px] hover:text-secondary">← 수강생 전용으로</a>
+  </div>
+</div>
+
 <!-- Hero -->
 <section class="relative overflow-hidden bg-surface-bright border-b border-outline-variant py-14">
 <div class="absolute -top-32 -right-20 w-[600px] h-[600px] rounded-full pointer-events-none" style="background:radial-gradient(circle,rgba(237,237,234,.1),transparent 70%)"></div>
@@ -106,6 +121,15 @@
   function toggleTheme(){var d=document.documentElement,light=d.classList.toggle('light');d.classList.toggle('dark',!light);try{localStorage.setItem('mexx-theme',light?'light':'dark');}catch(e){}var ic=document.getElementById('theme-icon');if(ic)ic.textContent=light?'\ue51c':'\ue518';var lb=document.getElementById('theme-label');if(lb)lb.textContent=light?'어두운 화면 버전':'밝은 화면 버전';var m=document.querySelector('meta[name=theme-color]');if(m)m.content=light?'#f6f8fc':'#0a0c10';}
   (function(){var nav=document.querySelector('nav');if(!nav)return;var kakao=nav.querySelector('a[href*="pf.kakao.com"]');var light=document.documentElement.classList.contains('light');var btn=document.createElement('button');btn.id='theme-toggle';btn.setAttribute('aria-label','다크/라이트 모드 전환');btn.title='다크/라이트 전환';btn.className='h-10 px-3 rounded-lg border border-outline-variant text-on-surface-variant hover:text-secondary hover:border-secondary transition-colors flex items-center gap-1.5 shrink-0';btn.innerHTML='<span class="material-symbols-outlined text-[20px]" id="theme-icon">'+(light?'\ue51c':'\ue518')+'</span><span id="theme-label" class="hidden sm:inline font-label-md text-label-md font-bold whitespace-nowrap">'+(light?'어두운 화면 버전':'밝은 화면 버전')+'</span>';btn.onclick=toggleTheme;if(kakao&&kakao.parentElement){kakao.parentElement.insertBefore(btn,kakao);}else{nav.appendChild(btn);}})();
 
+  var GATE={"salt": "CEyz4kPSW/oZp2I36f6k9w==", "iv": "zJ3fhwJqr2qV+LPu", "ct": "MFbksgRFX2bORzx8dYt2jjrSjN2ApRex"};
+  function b64(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u;}
+  async function dec(pw,blob){var km=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);var key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(blob.salt),iterations:150000,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['decrypt']);await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(blob.iv)},key,b64(blob.ct));}
+  async function openList(pw,quiet){var err=document.getElementById('pw-err'),btn=document.getElementById('pw-btn');err.textContent='';btn.disabled=true;btn.style.opacity=.6;
+    try{await dec(pw,GATE);try{sessionStorage.setItem('mexx-pw',pw);}catch(e){}showList();document.getElementById('lock').classList.add('hidden');}
+    catch(e){if(!quiet)err.textContent='비밀번호가 올바르지 않습니다.';btn.disabled=false;btn.style.opacity=1;document.getElementById('pw').select();}}
+  document.getElementById('lock-form').addEventListener('submit',function(e){e.preventDefault();var pw=document.getElementById('pw').value;if(pw)openList(pw);});
+  try{var sp=sessionStorage.getItem('mexx-pw');if(sp)openList(sp,true);}catch(e){}
+  function showList(){
   var posts=(window.MEXX_LIBRARY||[]).slice();
   var list=document.getElementById('list');
   if(!posts.length){document.getElementById('empty').classList.remove('hidden');}
@@ -118,5 +142,6 @@
       +'<p class="text-on-surface-variant text-[13px] mt-0.5">'+meta+'</p></div>'
       +'<span class="material-symbols-outlined text-on-surface-variant text-[20px] shrink-0">&#xe5cc;</span></a>';
   }).join('');
+  }
 </script>
 </body></html>

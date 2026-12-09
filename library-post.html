@@ -204,6 +204,7 @@
   }
   document.getElementById('lock-form').addEventListener('submit',function(e){e.preventDefault();var pw=document.getElementById('pw').value;if(pw)unlock(pw);});
   document.getElementById('search').addEventListener('input',applySearch);
+  try{var sp=sessionStorage.getItem('mexx-pw');if(sp&&POST){document.getElementById('pw').value=sp;unlock(sp);}}catch(e){}
 
   // 복사/우클릭 차단 (본문)
   (function(){var c=document.getElementById('content');['contextmenu','copy','cut','dragstart','selectstart'].forEach(function(ev){c.addEventListener(ev,function(e){e.preventDefault();});});})();
