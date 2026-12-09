@@ -163,11 +163,11 @@
 </div>
 </footer>
 
-<script src="courses-data.js?v=20261024"></script>
+<script src="courses-data.js?v=20261210"></script>
 <script>
   const qs=new URLSearchParams(location.search);
   const id=qs.get('c')||'h1';
-  const c=(window.COURSES||[]).find(x=>x.id===id)||window.COURSES[0];
+  const c=(window.COURSES||[]).concat(window.COURSES_ARCHIVE||[]).find(x=>x.id===id)||window.COURSES[0];
   document.title=`${c.subject} · ${c.grade} ${c.kind} | 김가경 국어`;
   (function(){
     var base='https://hanti.oreumyak.com/course.html?c='+c.id;
