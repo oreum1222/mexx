@@ -1,0 +1,23 @@
+/* 윈터 네이비: teacher.html 의 색만 바꾼다. tools/build_theme.py 가 만든 파일이므로 직접 고치지 말 것. */
+html[data-theme="winter-navy"] .crd-hover:hover{border-color:rgba(24,38,61,0.418);box-shadow:0 16px 38px rgba(24,38,61,0.15),0 0 0 1px rgba(24,38,61,0.11)}
+
+/* ---- 공통 손질 ---- */
+html[data-theme="winter-navy"]{--bg:#e9eef5;--ink:#18263d;--muted:#58606c;--accent:#18263d;--line:rgba(24,38,61,.13);--card:#ffffff;--card2:#f4f7fb;}
+html[data-theme="winter-navy"] body{background:linear-gradient(180deg,#eef2f8 0%,#e9eef5 40%,#e3eaf3 100%);}
+html[data-theme="winter-navy"] [style*="rgba(237,237,234,.1),transparent"]{background:radial-gradient(circle,rgba(58,104,156,.12),transparent 70%)!important;}
+html[data-theme="winter-navy"] [style*="color:#ededea"]{color:#18263d!important;}
+html[data-theme="winter-navy"] [style*="color:#cfcfcb"]{color:#3a4659!important;}
+html[data-theme="winter-navy"] [style*="linear-gradient(90deg,#ededea"]{background:#18263d!important;}
+html[data-theme="winter-navy"] [style*="linear-gradient(135deg,#ededea"]{background:#18263d!important;color:#fff!important;}
+html[data-theme="winter-navy"] [style*="background:rgba(237,237,234,.10)"]{background:rgba(24,38,61,.06)!important;border-color:rgba(24,38,61,.2)!important;}
+html[data-theme="winter-navy"] [style*="#17181d"],html[data-theme="winter-navy"] [style*="#1a1b20"]{background:linear-gradient(135deg,#dfe7f1,#eef2f8)!important;}
+
+/* ---- 테일윈드 페이지 색 변수 ---- */
+html[data-theme="winter-navy"]{--c-background:233 238 245;--c-surface-bright:238 242 248;--c-surface:233 238 245;
+  --c-surface-container-lowest:255 255 255;--c-surface-container-low:247 249 252;--c-surface-container:241 244 249;
+  --c-surface-container-high:230 235 242;--c-surface-container-highest:214 222 234;
+  --c-outline-variant:214 222 234;--c-outline:138 148 166;--c-on-surface:24 38 61;--c-on-surface-variant:88 96 108;
+  --c-secondary:24 38 61;--c-on-secondary:255 255 255;--c-on-primary:255 255 255;--c-secondary-fixed:221 230 241;
+  --c-on-tertiary-container:24 38 61;--c-tertiary-fixed:24 38 61;--c-tertiary-container:233 238 245;
+  --c-primary:24 38 61;--c-primary-container:227 234 243;--c-on-primary-container:88 96 108;}
+html[data-theme="winter-navy"] body{background:rgb(233 238 245);}

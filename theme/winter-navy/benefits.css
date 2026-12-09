@@ -1,0 +1,27 @@
+/* 윈터 네이비: benefits.html 의 색만 바꾼다. tools/build_theme.py 가 만든 파일이므로 직접 고치지 말 것. */
+html[data-theme="winter-navy"]{--bg:#f9fafa;--ink:#202e44;--muted:#7e8592;--accent:#29364b;--line:rgba(24,38,61,0.11);--card:#f3f4f5;--card2:#eff0f1}
+html[data-theme="winter-navy"] .top{background:rgba(233,238,245,0.82)}
+html[data-theme="winter-navy"] .back{color:#444f62}
+html[data-theme="winter-navy"] .back:hover{border-color:rgba(24,38,61,0.33)}
+html[data-theme="winter-navy"] .eyebrow{color:#444f62}
+html[data-theme="winter-navy"] .hero .sub{color:#606979}
+html[data-theme="winter-navy"] .perk-card:hover{border-color:rgba(24,38,61,0.264)}
+html[data-theme="winter-navy"] .perk-card .pnum{color:#7e8592}
+html[data-theme="winter-navy"] .perk-card p{color:#666f7f}
+html[data-theme="winter-navy"] .pbtn{color:#f6f6f7}
+html[data-theme="winter-navy"] .pbtn.soon{border:1px dashed rgba(24,38,61,0.242);color:#7e8592}
+html[data-theme="winter-navy"] .pbtn.ghost{color:#29364b}
+html[data-theme="winter-navy"] .pbtn.ghost:hover{border-color:rgba(24,38,61,0.352);background:rgba(24,38,61,0.044)}
+html[data-theme="winter-navy"] .tag{color:#7e8592}
+html[data-theme="winter-navy"] .note{color:#7e8592}
+html[data-theme="winter-navy"] .note::before{background:#caced3}
+/* ---- 공통 손질 ---- */
+html[data-theme="winter-navy"]{--bg:#e9eef5;--ink:#18263d;--muted:#58606c;--accent:#18263d;--line:rgba(24,38,61,.13);--card:#ffffff;--card2:#f4f7fb;}
+html[data-theme="winter-navy"] body{background:linear-gradient(180deg,#eef2f8 0%,#e9eef5 40%,#e3eaf3 100%);}
+html[data-theme="winter-navy"] [style*="rgba(237,237,234,.1),transparent"]{background:radial-gradient(circle,rgba(58,104,156,.12),transparent 70%)!important;}
+html[data-theme="winter-navy"] [style*="color:#ededea"]{color:#18263d!important;}
+html[data-theme="winter-navy"] [style*="color:#cfcfcb"]{color:#3a4659!important;}
+html[data-theme="winter-navy"] [style*="linear-gradient(90deg,#ededea"]{background:#18263d!important;}
+html[data-theme="winter-navy"] [style*="linear-gradient(135deg,#ededea"]{background:#18263d!important;color:#fff!important;}
+html[data-theme="winter-navy"] [style*="background:rgba(237,237,234,.10)"]{background:rgba(24,38,61,.06)!important;border-color:rgba(24,38,61,.2)!important;}
+html[data-theme="winter-navy"] [style*="#17181d"],html[data-theme="winter-navy"] [style*="#1a1b20"]{background:linear-gradient(135deg,#dfe7f1,#eef2f8)!important;}
