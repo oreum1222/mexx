@@ -1,0 +1,81 @@
+/* 휴대폰 첫 화면: 글 옆에 사진이 서는 구도 + 상단 탭 메뉴.
+   미드나잇, 윈터 네이비 색을 이 파일 안에서 함께 정한다(tools/build_theme.py 대상 아님). */
+@media(max-width:880px){
+  :root{--mt-glow:rgba(120,140,170,.30);--mt-bar:rgba(8,8,10,.86);--mt-tab:#b9b9b5;--mt-on:#f6f6f4;}
+  html[data-theme="winter-navy"]{--mt-glow:#a9bfd9;--mt-bar:rgba(238,242,248,.9);--mt-tab:#4b5668;--mt-on:#18263d;}
+  html{scroll-padding-top:56px;}
+
+  /* 상단: 이름과 수강신청 한 줄, 탭 한 줄 */
+  body .top{flex-wrap:wrap;padding:10px 0 0;row-gap:4px;background:var(--mt-bar);
+    -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom-color:var(--line);}
+  body .top .brand{padding-left:20px;font-size:16px;height:36px;}
+  body .top nav{display:contents;}
+  body .top nav a.apply{order:1;margin:0 20px 0 auto;font-size:13px;padding:8px 14px;}
+  body .top .mtabs{order:2;}
+  body .mtabs{display:flex;width:100%;justify-content:space-between;overflow-x:auto;scrollbar-width:none;padding:0 12px;}
+  body .mtabs::-webkit-scrollbar{display:none;}
+  body .top .mtabs a:not(.apply){display:block;flex:none;padding:10px 8px 11px;font-size:14px;font-weight:600;letter-spacing:-.02em;
+    color:var(--mt-tab);border-radius:0;border-bottom:2px solid transparent;background:none;white-space:nowrap;}
+  body .top .mtabs a.on{color:var(--mt-on);font-weight:800;border-bottom-color:var(--mt-on);}
+
+  /* 첫 화면 */
+  body .hero{display:block;min-height:0;padding:118px 0 30px;}
+  body .hero::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+    background:radial-gradient(75% 62% at 88% 40%,var(--mt-glow) 0%,transparent 100%);}
+  body .hero-inner{padding:0 20px;}
+  body .col-l{position:relative;z-index:1;}
+  body .mportrait{position:absolute;right:-14px;top:-6px;margin:0;z-index:0;display:block;}
+  body .mportrait .pglow,body .mportrait b{display:none;}
+  body .mportrait img{display:block;height:clamp(300px,86vw,440px);
+    -webkit-mask-image:linear-gradient(#000 74%,transparent 98%);mask-image:linear-gradient(#000 74%,transparent 98%);}
+  body .eyebrow{font-size:12px;padding:5px 12px;}
+  body h1{font-size:clamp(31px,9.2vw,56px);line-height:1.16;margin-top:18px;}
+  body h1 .ln{white-space:pre-line;min-height:2.32em;}
+  body .lead{font-size:14.5px;line-height:1.65;margin-top:16px;}
+  body .ask{width:100%;margin-top:20px;}
+  body .quick{gap:7px;margin-top:12px;flex-wrap:nowrap;}
+  body .quick a{flex:1 1 auto;text-align:center;padding:9px 6px;font-size:13px;white-space:nowrap;letter-spacing:-.02em;}
+  body .trust{display:grid;grid-template-columns:auto auto;justify-content:space-between;margin-top:18px;padding-top:16px;gap:7px 12px;font-size:12px;}
+}
+@media(min-width:881px){ .mtabs{display:contents;} }
+
+/* 휴대폰에서는 스크롤 연출이 꺼져 있으므로 연출용 빈 스크롤 길이를 없앤다 */
+@media(max-width:760px){
+  body .pinwrap,body .clockpin{height:auto;}
+  body .pin,body .cpin{position:relative;height:auto;padding-top:84px;padding-bottom:84px;}
+}
+
+/* 탭 줄 안의 카카오톡 상담은 테두리 없이, 좁은 화면에서는 '상담'만 */
+@media(max-width:880px){
+  body .top .mtabs a.cta{border-width:0 0 2px;margin:0;}
+  body .mtabs .pc{display:none;}
+  body section.blk{padding:64px 0;}
+}
+
+/* 수강 후기: 짧은 후기는 옆으로 넘기고, 전문은 세 개만 먼저 보인다 */
+.r26more{display:none;}
+@media(max-width:560px){
+  body .r26feat{margin-top:30px;}
+  body .r26feat .fhero{margin-bottom:26px;}
+  body .fqgrid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -20px;padding:4px 20px 14px;scrollbar-width:none;}
+  body .fqgrid::-webkit-scrollbar{display:none;}
+  body .fqgrid .fq{flex:0 0 80%;scroll-snap-align:center;padding:22px 20px 20px;}
+  body .r26div{margin-top:30px;}
+  body .r26 .r26grid{margin-top:20px;}
+  body .r26grid:not(.open) .r26card:nth-child(n+4){display:none;}
+  body .r26grid:not(.open) .r26card p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:6;overflow:hidden;}
+  .r26more{display:block;width:100%;margin-top:4px;padding:14px;border-radius:12px;border:1px solid var(--line);
+    background:var(--card);color:var(--ink);font:700 14.5px 'Noto Sans KR',sans-serif;cursor:pointer;}
+}
+
+/* 미드나잇: 흰 옷 위에 밝은 글자가 묻히지 않게 사진 왼쪽과 아래를 어둡게 녹인다 */
+@media(max-width:880px){
+  html[data-theme="midnight"] .mportrait img{filter:brightness(.82);
+    -webkit-mask-image:linear-gradient(90deg,transparent 4%,rgba(0,0,0,.25) 30%,#000 58%),linear-gradient(#000 60%,transparent 92%);
+    mask-image:linear-gradient(90deg,transparent 4%,rgba(0,0,0,.25) 30%,#000 58%),linear-gradient(#000 60%,transparent 92%);
+    -webkit-mask-composite:source-in;mask-composite:intersect;}
+  html[data-theme="midnight"] .lead{color:#c9c9c5;}
+  html[data-theme="midnight"] .trust{color:#8f8f8c;}
+  html[data-theme="midnight"] .trust span b{color:#e6e6e2;}
+}
+@media(max-width:374px){ body .trust{font-size:10.8px;gap:7px 8px;} body .trust span{white-space:nowrap;letter-spacing:-.05em;} }
