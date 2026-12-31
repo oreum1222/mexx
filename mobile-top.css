@@ -52,22 +52,6 @@
   body section.blk{padding:64px 0;}
 }
 
-/* 수강 후기: 짧은 후기는 옆으로 넘기고, 전문은 세 개만 먼저 보인다 */
-.r26more{display:none;}
-@media(max-width:560px){
-  body .r26feat{margin-top:30px;}
-  body .r26feat .fhero{margin-bottom:26px;}
-  body .fqgrid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -20px;padding:4px 20px 14px;scrollbar-width:none;}
-  body .fqgrid::-webkit-scrollbar{display:none;}
-  body .fqgrid .fq{flex:0 0 80%;scroll-snap-align:center;padding:22px 20px 20px;}
-  body .r26div{margin-top:30px;}
-  body .r26 .r26grid{margin-top:20px;}
-  body .r26grid:not(.open) .r26card:nth-child(n+4){display:none;}
-  body .r26grid:not(.open) .r26card p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:6;overflow:hidden;}
-  .r26more{display:block;width:100%;margin-top:4px;padding:14px;border-radius:12px;border:1px solid var(--line);
-    background:var(--card);color:var(--ink);font:700 14.5px 'Noto Sans KR',sans-serif;cursor:pointer;}
-}
-
 /* 미드나잇: 흰 옷 위에 밝은 글자가 묻히지 않게 사진 왼쪽과 아래를 어둡게 녹인다 */
 @media(max-width:880px){
   html[data-theme="midnight"] .mportrait img{filter:brightness(.82);

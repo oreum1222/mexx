@@ -331,7 +331,7 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "문법·고전을 처음 접하는 학생도 따라갈 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 개념을 처음부터 이해 중심으로 쌓고, 매주 복습 워크북과 복습 시험으로 체화합니다. 혼자 풀면 다시 틀리던 학생이 스스로 판단하도록 만드는 것이 목표입니다."}}, {"@type": "Question", "name": "내신과 수능이 함께 대비되나요?", "acceptedAnswer": {"@type": "Answer", "text": "강좌별로 초점이 다릅니다. 연합반은 학교 기말 범위를, 수능 국어 시즌2는 문학·독서 실전을 다룹니다. 개념을 근거로 읽는 훈련은 두 시험 모두에 그대로 이어집니다."}}, {"@type": "Question", "name": "결석 시 보강·자료 제공이 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "보강 영상과 자료를 수강생 전용 페이지에서 제공합니다. 결석해도 그 주 학습을 놓치지 않도록 관리합니다."}}, {"@type": "Question", "name": "과제·관리는 어떻게 이루어지나요?", "acceptedAnswer": {"@type": "Answer", "text": "매주 복습 과제를 워크북으로 배부하고, 복습 시험으로 점검합니다. 수업 전후 질의응답과 카카오톡 채널로 상시 질문이 가능합니다."}}, {"@type": "Question", "name": "고2인데 벌써 수능을 준비해야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "현 고2는 달라진 2028 수능을 처음 치르는 세대입니다. 지금 근거로 읽는 기준을 세워 두어야 고3에서 흔들리지 않습니다."}}, {"@type": "Question", "name": "수강 신청·상담은 어떻게 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "카카오톡 채널로 편하게 문의하시면 반 배정과 시간표를 안내해 드립니다. 아래 상담 버튼으로 바로 연결됩니다."}}]}</script>
 <script src="analytics.js" defer></script>
 <link rel="stylesheet" href="theme/winter-navy/index.css?v=1">
-<link rel="stylesheet" href="mobile-top.css?v=2">
+<link rel="stylesheet" href="mobile-top.css?v=3">
 <script src="snow.js?v=1" defer></script>
 </head>
 <body>
@@ -446,36 +446,45 @@
 
 <!-- 2026 REVIEWS -->
 <style>
-  .r26 .r26grid{column-count:3;column-gap:16px;margin-top:40px;}
-  .r26card{break-inside:avoid;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 22px 18px;margin-bottom:16px;box-shadow:0 10px 30px rgba(24,38,61,.05);}
-  .r26card .qm{font-family:Georgia,'Times New Roman',serif;font-size:30px;line-height:.9;color:#c3cad6;margin-bottom:2px;}
-  .r26card p{font-size:14.5px;line-height:1.75;color:#3a4452;word-break:keep-all;text-wrap:pretty;margin:0 0 16px;white-space:pre-line;}
-  .r26card .hl{font-weight:800;color:#18263d;background:linear-gradient(transparent 58%, rgba(93,124,196,.26) 0);padding:0 1px;}
-  .r26card .em{font-weight:700;color:#28364a;}
-  .r26who{border-top:1px solid var(--line);padding-top:13px;}
-  .r26who .nm{display:block;font-size:13.5px;font-weight:800;color:#18263d;letter-spacing:-.01em;}
-  .r26note{margin-top:22px;font-size:13px;color:#58606c;word-break:keep-all;line-height:1.6;}
-  /* featured pull-quotes */
-  .r26feat{margin-top:46px;}
-  .r26feat .fhero{max-width:900px;margin:0 auto 38px;text-align:center;position:relative;padding-top:30px;}
-  .r26feat .fhero::before{content:"\201C";position:absolute;top:-10px;left:50%;transform:translateX(-50%);font-family:Georgia,'Times New Roman',serif;font-size:84px;line-height:1;color:rgba(93,124,196,.38);}
-  .r26feat .fhero .fq-t{font-size:clamp(21px,2.7vw,31px);line-height:1.5;font-weight:800;color:#18263d;word-break:keep-all;text-wrap:balance;letter-spacing:-.02em;}
-  .r26feat .fhero .by{display:block;margin-top:18px;font-size:14px;font-weight:700;color:#5d7cc4;}
-  .fqgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
-  .fq{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px 24px 22px;box-shadow:0 10px 30px rgba(24,38,61,.05);position:relative;}
-  .fq .qm{font-family:Georgia,'Times New Roman',serif;font-size:34px;line-height:.8;color:#c3cad6;margin-bottom:8px;}
-  .fq .fq-t{display:block;font-size:16.5px;line-height:1.62;font-weight:700;color:#28364a;word-break:keep-all;text-wrap:pretty;}
-  .fq .by{display:block;margin-top:16px;font-size:13px;font-weight:800;color:#18263d;}
-  .r26 .hl{font-weight:800;color:#18263d;background:linear-gradient(transparent 56%, rgba(93,124,196,.30) 0);padding:0 1px;}
-  /* 후기 앞 선언 문구 */
+  .r26{--hl:rgba(140,160,200,.32);--qm:#5b6474;--rb:rgba(255,255,255,.1);}
+  html[data-theme="winter-navy"] .r26{--hl:#cddaea;--qm:#a9bcd4;--rb:#dbe3ee;}
+  /* 선언 문구 */
   .r26 .vow{font-size:clamp(29px,3.9vw,50px);line-height:1.3;letter-spacing:-.035em;margin-top:18px;}
   .r26 .vow .v1,.r26 .vow .v2{display:block;}
   .r26 .vow .v1{font-weight:700;opacity:.5;}
   .r26 .vow .v2{font-weight:900;}
-  @media(max-width:560px){.r26 .vow .nb{display:block;}}
-  .r26div{margin-top:52px;text-align:center;font-size:13px;font-weight:700;letter-spacing:.04em;color:#8a93a3;}
+  .r26 .hl{font-weight:inherit;color:inherit;background:linear-gradient(transparent 58%,var(--hl) 0);padding:0 1px;}
+  /* 한 줄 후기 아홉 장 */
+  .r26feat{margin-top:48px;}
+  .fqgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+  .fq{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--rb);border-radius:20px;padding:30px 28px 28px;}
+  .r26 .qm{font-family:Georgia,'Times New Roman',serif;font-size:42px;line-height:1;height:30px;color:var(--qm);}
+  .fq .fq-t{display:block;margin-top:10px;font-size:17.5px;line-height:1.72;font-weight:700;letter-spacing:-.02em;color:var(--ink);word-break:keep-all;text-wrap:pretty;}
+  .fq .by{display:block;margin-top:18px;font-size:14px;font-weight:600;color:var(--muted);}
+  /* 후기 전문 */
+  .r26div{margin-top:64px;padding-top:34px;border-top:1px solid var(--rb);font-size:19px;font-weight:800;letter-spacing:-.02em;color:var(--ink);}
+  .r26 .r26grid{column-count:3;column-gap:18px;margin-top:22px;}
+  .r26card{break-inside:avoid;background:var(--card);border:1px solid var(--rb);border-radius:20px;padding:26px 26px 22px;margin-bottom:18px;}
+  .r26card p{font-size:15px;line-height:1.78;color:var(--ink);opacity:.86;word-break:keep-all;text-wrap:pretty;margin:8px 0 18px;white-space:pre-line;}
+  .r26card .hl,.r26card .em{font-weight:700;}
+  .r26who .nm{display:block;font-size:14px;font-weight:600;color:var(--muted);}
+  .r26who .nm::before{content:"— ";}
+  .r26grid:not(.open) .r26card:nth-child(n+4){display:none;}
+  .r26grid:not(.open) .r26card p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:6;overflow:hidden;}
+  .r26more{display:block;margin:8px auto 0;padding:15px 34px;border-radius:12px;border:1px solid var(--rb);background:var(--card);color:var(--ink);font:700 15px 'Noto Sans KR',sans-serif;cursor:pointer;}
+  .r26more:hover{border-color:var(--qm);}
+  .r26note{margin-top:22px;font-size:13px;color:var(--muted);word-break:keep-all;line-height:1.6;text-align:center;}
   @media(max-width:880px){.r26 .r26grid{column-count:2;}.fqgrid{grid-template-columns:1fr 1fr;}}
-  @media(max-width:560px){.r26 .r26grid{column-count:1;}.fqgrid{grid-template-columns:1fr;}}
+  @media(max-width:560px){
+    .r26 .r26grid{column-count:1;} .r26 .vow .nb{display:block;}
+    .r26feat{margin-top:30px;}
+    .fqgrid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -20px;padding:2px 20px 6px;scroll-padding:0 20px;scrollbar-width:none;}
+    .fqgrid::-webkit-scrollbar{display:none;}
+    .fq{flex:0 0 82%;scroll-snap-align:start;padding:24px 22px 24px;}
+    .fq .fq-t{font-size:16.5px;}
+    .r26div{margin-top:36px;padding-top:28px;font-size:18px;}
+    .r26more{width:100%;margin-top:0;}
+  }
 </style>
 <section class="blk r26" id="reviews2026">
   <div class="wrap">
@@ -484,16 +493,15 @@
       <p class="sub2"><span class="nb">2026년 가경T와 함께한 학생들이</span> <span class="nb">직접 남긴 수강 후기입니다.</span> <span class="nb">본인 동의 아래 익명으로 싣습니다.</span></p>
     </div>
     <div class="r26feat">
-      <div class="fhero rv">
-        <p class="fq-t">처음으로, 글을 읽고 푸는 게 아니라 <b class="hl">이해하고 푸는 법</b>을 알려주신 분이라고 생각해요.</p>
-        <span class="by">— 정신여고 고2</span>
-      </div>
       <div class="fqgrid">
         <div class="fq rv"><div class="qm">“</div><span class="fq-t">억지로 머리에 쑤셔넣는 수업이 아니라, 일주일에 한 번 듣는 것만으로 자연스럽게 <b class="hl">체화되는</b> 과정이 느껴졌어요.</span><span class="by">— N수 수강생</span></div>
         <div class="fq rv"><div class="qm">“</div><span class="fq-t">단순히 문제를 많이 풀게 하는 수업이 아니라, 문제를 풀어가는 <b class="hl">올바른 방법과 사고 과정</b>을 알려주시는 수업이었습니다.</span><span class="by">— 고3 수강생</span></div>
+        <div class="fq rv"><div class="qm">“</div><span class="fq-t">처음으로, 글을 읽고 푸는 게 아니라 <b class="hl">이해하고 푸는 법</b>을 알려주신 분이라고 생각해요.</span><span class="by">— 정신여고 고2</span></div>
         <div class="fq rv"><div class="qm">“</div><span class="fq-t">어떤 고난도 문제가 나오든 항상 <b class="hl">지문과 선지에 근거하는 원칙</b>을 잡아주셔서, 감으로 풀고 틀리던 문제를 해결할 수 있었습니다.</span><span class="by">— 문정고 고2</span></div>
+        <div class="fq rv"><div class="qm">“</div><span class="fq-t">솔직히 가경쌤을 고2말때 만난게 후회가 됩니다. 쫌더 일찍 뵙더라면 <b class="hl">인생역전</b>을 할수 있었습니다.</span><span class="by">— 고3 수강생</span></div>
         <div class="fq rv"><div class="qm">“</div><span class="fq-t">보통 대형학원 선생님들은 학생 하나하나를 잘 모르시는데, 가경쌤은 <b class="hl">학생 하나하나</b>를 다 알고 계셔서 신기했어요.</span><span class="by">— 효성고 고2</span></div>
-        <div class="fq rv"><div class="qm">“</div><span class="fq-t">국어는 타고난 감각이 있어야 한다고 생각했는데, 올바른 방법을 배우고 <b class="hl">꾸준히 연습하면 충분히 달라질 수 있다</b>는 걸 직접 경험했습니다.</span><span class="by">— 고3 수강생</span></div>
+        <div class="fq rv"><div class="qm">“</div><span class="fq-t">공부를 할때 막연히 열심히가 아니라 <b class="hl">어떻게 열심히 해야하는지</b> 무엇이 우선순위인지 알려주셔서 감사했습니다.</span><span class="by">— 고3 수강생</span></div>
+        <div class="fq rv"><div class="qm">“</div><span class="fq-t">국어는 타고난 감각이 있어야 잘할 수 있는 과목이라고 생각했는데, 가경T의 수업을 들으면서 올바른 방법을 배우고 <b class="hl">꾸준히 연습하면 충분히 달라질 수 있다</b>는 것을 직접 경험했습니다.</span><span class="by">— 고3 수강생</span></div>
         <div class="fq rv"><div class="qm">“</div><span class="fq-t"><b class="hl">강조하셨던 부분들을 고려하며</b> 읽었더니 바로 성적이 올랐습니다. 쌤 항상 감사합니다!</span><span class="by">— 휘문고 고2</span></div>
       </div>
     </div>
