@@ -71,6 +71,7 @@ html[data-theme="winter-navy"]{--panel:#d0dbe8;--card:#fff;--ink:#18263d;--sub:#
 .links a{flex:1;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--hair)}
 .links h2{margin-bottom:4px}
 .links a:last-child{border-bottom:0}
+.links a:only-of-type{flex:none}
 .links b{font-weight:700}
 .links span{display:block;font-size:14px;color:var(--sub)}
 .links a:hover b{color:var(--acc);text-decoration:underline;text-underline-offset:3px}

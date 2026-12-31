@@ -10,7 +10,7 @@
   };
   // 고1, 고2 학평 예정일
   var EXAMS=[['2027-03-24','3월 학평'],['2027-06-02','6월 학평'],['2027-08-25','8월 학평'],['2027-10-19','10월 학평']];
-  var SYS=[['과제 검사','숙제 오답 입력과 약점 분석',HW],['복습 시험','배운 내용 점검','https://oreum1222.github.io/oreum-study/mexx-go1d.html'],['학습 성향 진단','1~2분, 나에게 맞는 학습 방향','https://oreum1222.github.io/oreum-fassessment/']];
+  var SYS=[['과제 검사','숙제 오답 입력과 약점 분석',HW],['학습 성향 진단','1~2분, 나에게 맞는 학습 방향','https://oreum1222.github.io/oreum-fassessment/']];
   var KAKAO='https://pf.kakao.com/_xlgSXX/chat',LATE=10; // 과제 마감은 수업 시작 10분 뒤
 
   var $=function(s){return document.querySelector(s)},all=function(s){return [].slice.call(document.querySelectorAll(s))};
