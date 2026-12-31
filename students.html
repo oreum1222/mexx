@@ -10,12 +10,12 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png"/>
 <script>(function(){try{var t=localStorage.getItem('mexx-theme'),d=document.documentElement;if(t==='light'){d.classList.remove('dark');d.classList.add('light');var m=document.querySelector('meta[name=theme-color]');if(m)m.content='#f6f8fc';}else{d.classList.add('dark');}}catch(e){}})();</script>
 <title>수강생 전용 | 김가경 국어 · MEXX</title>
-<meta name="description" content="MEXX 수강생 전용 페이지. 학습 성향 진단, 모의고사 오답 진단, 결석 보강 신청, 질의응답, 강의 시간표를 한 곳에서 이용하세요."/>
+<meta name="description" content="MEXX 수강생 전용 페이지. 이번 주 과제와 마감, 이번 달 수업 일정, 워크북 해설과 보강 자료를 한곳에서 볼 수 있습니다."/>
 <link rel="canonical" href="https://hanti.oreumyak.com/students.html"/>
 <meta property="og:type" content="website"/>
 <meta property="og:site_name" content="김가경 국어 · MEXX"/>
 <meta property="og:title" content="수강생 전용 | 김가경 국어 · MEXX"/>
-<meta property="og:description" content="진단·보강·질의응답·시간표를 한 곳에서. MEXX 수강생을 위한 학습 지원 공간."/>
+<meta property="og:description" content="이번 주 과제, 이번 달 일정, 자료실을 한곳에서 볼 수 있습니다."/>
 <meta property="og:url" content="https://hanti.oreumyak.com/students.html"/>
 <meta property="og:image" content="https://hanti.oreumyak.com/og-image.png"/>
 <meta property="og:image:width" content="1200"/>
@@ -23,7 +23,7 @@
 <meta property="og:locale" content="ko_KR"/>
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:title" content="수강생 전용 | 김가경 국어 · MEXX"/>
-<meta name="twitter:description" content="진단·보강·질의응답·시간표를 한 곳에서."/>
+<meta name="twitter:description" content="이번 주 과제, 이번 달 일정, 자료실을 한곳에서 볼 수 있습니다."/>
 <meta name="twitter:image" content="https://hanti.oreumyak.com/og-image.png"/>
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
@@ -58,10 +58,6 @@
     --c-tertiary-container:24 26 31; --c-primary:12 13 17; --c-primary-container:18 20 25; --c-on-primary-container:143 143 140;
   }
   @font-face{font-family:'Material Symbols Outlined';font-style:normal;font-weight:400;font-display:block;src:url(material-symbols-mexx-v2.woff2) format('woff2');}@font-face{font-family:'Material Symbols Filled';font-style:normal;font-weight:400;font-display:block;src:url(material-symbols-mexx-fill-v2.woff2) format('woff2');}.material-symbols-outlined:not(.msi){visibility:hidden}.msi-svg{display:block;width:1em;height:1em;fill:currentColor}.material-symbols-outlined{font-family:'Material Symbols Outlined';font-weight:normal;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;display:inline-block;white-space:nowrap;word-wrap:normal;direction:ltr;-webkit-font-smoothing:antialiased;font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24;}
-  .fi{opacity:0;transform:translateY(20px);transition:all .6s cubic-bezier(0.22,1,0.36,1);}
-  .fi.v{opacity:1;transform:translateY(0);}
-  .crd-hover{transition:all .3s cubic-bezier(0.4,0,0.2,1);}
-  .crd-hover:hover{transform:translateY(-4px);border-color:rgba(237,237,234,.38);box-shadow:0 16px 38px rgba(0,0,0,.5),0 0 0 1px rgba(237,237,234,.1);}
   ::-webkit-scrollbar{width:8px;height:8px;}::-webkit-scrollbar-track{background:rgb(var(--c-surface-bright));}::-webkit-scrollbar-thumb{background:rgb(var(--c-surface-container-highest));border-radius:4px;}
 
   #theme-toggle{display:none!important;}
@@ -75,7 +71,8 @@
   p,li,.font-body-lg,.font-body-md{text-wrap:pretty;}
 </style>
 <script src="analytics.js" defer></script>
-<link rel="stylesheet" href="theme/winter-navy/students.css?v=1">
+<link rel="stylesheet" href="theme/winter-navy/students.css?v=2">
+<link rel="stylesheet" href="students-view.css?v=1">
 </head>
 <body class="bg-background text-on-surface font-body-md" style="word-break:keep-all;overflow-wrap:break-word">
 <!-- Nav -->
@@ -95,207 +92,39 @@
 </div>
 </nav>
 
-<!-- Hero -->
-<section class="relative overflow-hidden bg-surface-bright border-b border-outline-variant py-14 md:py-18">
-<div class="absolute -top-32 -right-20 w-[600px] h-[600px] rounded-full pointer-events-none" style="background:radial-gradient(circle,rgba(237,237,234,.1),transparent 70%)"></div>
-<div class="max-w-container-max mx-auto px-margin-desktop relative z-10 text-center">
-<span class="inline-flex items-center gap-2 bg-secondary-fixed/60 text-secondary border border-secondary/25 px-3 py-1 rounded-full mb-4"><span class="material-symbols-outlined text-[16px]">&#xe7af;</span><span class="font-label-sm text-label-sm uppercase tracking-wider font-semibold">MEXX 수강생</span></span>
-<h1 class="font-display-lg text-display-lg-mobile md:text-display-lg text-on-surface tracking-tight">수강생 전용</h1>
-<p class="font-body-lg text-body-lg text-on-surface-variant mt-3 max-w-xl mx-auto">MEXX 수강생을 위한 학습 지원 공간입니다.<br/>진단 · 보강 · 질의응답 · 자료를 한 곳에서 이용하세요.</p>
+<div class="sv">
+<h1 class="vh">수강생 전용</h1>
+<div class="subbar"><div class="vw">
+<nav class="vtabs" aria-label="수강생 메뉴"><a href="#week" data-g="week">이번 주</a><a href="#month" data-g="month">이번 달</a><a href="#library" data-g="library">자료실</a></nav>
+<div class="pick" id="pick" role="group" aria-label="내 반 고르기"></div>
+</div></div>
+<main><div class="vw">
+<section data-v="week"><div id="v-week"></div></section>
+<section data-v="month" hidden><div id="calmsg"></div>
+<div class="cal2" id="cal2" hidden>
+<div class="card cal"><div class="cal-h"><button id="pm" aria-label="지난달">‹</button><h2 id="mt" class="num"></h2><button id="nm" aria-label="다음 달">›</button><div class="leg"><span class="t c">수업</span><span class="t e">과제 마감</span><span class="t m">시험</span></div></div>
+<div class="dow"><div>일</div><div>월</div><div>화</div><div>수</div><div>목</div><div>금</div><div>토</div></div><div id="grid"></div></div>
+<div class="stack"><div class="card day num" id="day" aria-live="polite"></div><div class="card up num" id="up"></div></div>
+</div>
+<div class="card plan" id="plan" hidden></div></section>
+<section data-v="library" hidden>
+<div class="card lib"><div class="lib-h"><h2>워크북 해설</h2><p class="sub">주차별 워크북의 문항 해설입니다. 문항 번호로 바로 찾을 수 있습니다.</p></div>
+<div id="books"><form class="lock" id="lockf" autocomplete="off"><div class="shut" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="lock-t"><b>수강생 비밀번호</b><label for="pwi">한 번 입력하면 해설과 보강 자료가 모두 열립니다.</label><div><input id="pwi" type="password" autocomplete="off"/><button type="submit" class="go">열기</button></div><p id="pwe" role="alert"></p></div></form></div></div>
+<div class="rows">
+<div class="card links"><h2>보강</h2>
+<a data-l href="makeup.html"><div><b>보강 영상과 보강 자료</b><span>결석한 회차, 비밀번호 필요</span></div></a>
+<a data-l href="https://pf.kakao.com/_xlgSXX/chat" target="_blank" rel="noopener"><div><b>보강 신청</b><span>카카오톡 채널</span></div></a></div>
+<div class="card links"><h2>연습</h2>
+<a data-l href="eohwi/" target="_blank" rel="noopener"><div><b>평가원 어휘 테스트</b><span>기출 속 어휘 점검</span></div></a>
+<a data-l href="https://oreum1222.github.io/oreum-study/mexx-go1d.html" target="_blank" rel="noopener"><div><b>복습 시험</b><span>배운 내용 점검</span></div></a></div>
+<div class="card links"><h2>진단과 영상</h2>
+<a data-l href="https://oreum1222.github.io/oreum-fassessment/" target="_blank" rel="noopener"><div><b>학습 성향 진단</b><span>나에게 맞는 학습 방향</span></div></a>
+<a data-l href="https://www.youtube.com/channel/UCrEYhXaFqlcnxn1wpsiUKEg" target="_blank" rel="noopener"><div><b>김가경 국어 연구소</b><span>유튜브 채널</span></div></a></div>
 </div>
 </section>
-
-<!-- Resource grid -->
-<main class="max-w-container-max mx-auto px-margin-desktop py-16">
-
-<!-- 과제 검사 공지 배너 (상시) -->
-<style>
-  #hw-notice summary{list-style:none;}
-  #hw-notice summary::-webkit-details-marker{display:none;}
-  #hw-notice[open] .hw-chev{transform:rotate(180deg);}
-  #hw-notice[open] .hw-hint{display:none;}
-</style>
-<details id="hw-notice" class="relative bg-surface-container-lowest border border-outline-variant rounded-2xl overflow-hidden mb-10 shadow-[0_10px_30px_rgba(0,0,0,.35)]">
-  <div class="h-[3px] w-full" style="background:linear-gradient(90deg,#ededea,#ededea,#ededea)"></div>
-  <summary class="cursor-pointer select-none flex items-center gap-4 px-5 md:px-7 py-5">
-    <span class="shrink-0 inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[12px] font-bold" style="background:linear-gradient(135deg,#ededea,#ededea);color:#1c1e23"><span class="material-symbols-outlined text-[15px]">&#xef49;</span>필독 · 과제 검사</span>
-    <div class="flex-grow min-w-0">
-      <h3 class="font-headline-md text-[17px] md:text-[19px] font-bold text-on-surface truncate">과제 검사 시스템 안내</h3>
-      <p class="text-on-surface-variant text-[13px] mt-0.5">과제 검사 마감은 반별로 다릅니다 (연합반 일 10:10 / 수능국어반 일 14:10) <span class="hw-hint">· <span class="text-secondary font-semibold">눌러서 펼치기</span></span></p>
-    </div>
-    <span class="shrink-0 inline-flex items-center gap-1 text-secondary font-label-md font-bold text-[14px]"><span class="hidden sm:inline">안내 보기</span> <span class="material-symbols-outlined text-[22px] hw-chev transition-transform">&#xe5cf;</span></span>
-  </summary>
-  <div class="px-5 md:px-7 pb-7 pt-1 border-t border-outline-variant">
-    <p class="text-on-surface-variant text-[11px] tracking-[0.12em] font-semibold mb-4 mt-5">[ 김가경 국어 연구소 ]</p>
-    <p class="text-on-surface text-[14.5px] leading-relaxed">MEXX <b>가경T 단과 수강생</b>에게 안내합니다. 과제 및 과제 검사 방법을 소개합니다. 기본적으로 과제는 가경T가 <b>강의 말미에 공지</b>하지만, 혹시라도 놓치는 경우 꼭 가경T MEXX 사이트에서 확인하기 바랍니다.</p>
-
-    <div class="mt-5 flex items-start gap-3 rounded-xl px-4 py-4" style="background:rgba(237,237,234,.10);border:1px solid rgba(237,237,234,.30)">
-      <span class="material-symbols-outlined text-[20px] mt-0.5" style="color:#ededea">&#xefd6;</span>
-      <div>
-        <p class="font-bold text-on-surface text-[15px]">과제 검사 기한 (반별로 다릅니다)</p>
-        <div class="mt-2 flex flex-col gap-1.5 text-[13.5px]">
-          <div class="text-on-surface-variant">– <b class="text-on-surface">화법과 언어 연합반</b> : 매주 <b style="color:#ededea">일요일 10:10</b>까지</div>
-          <div class="text-on-surface-variant">– <b class="text-on-surface">수능 국어반</b> : 매주 <b style="color:#ededea">일요일 14:10</b>까지</div>
-        </div>
-        <p class="text-on-surface-variant text-[12.5px] mt-2 leading-relaxed">과제 검사는 <b class="text-on-surface">수업 시작 10분 뒤</b>에 마감됩니다. 매주 적용되며, 안내 문자가 없더라도 자신의 반 기한까지 꼭 응해 주세요. 기한을 놓치면 과제 제출로 인정되지 않습니다.</p>
-      </div>
-    </div>
-
-    <h4 class="font-bold text-on-surface text-[15px] mt-6 mb-2">과제 검사 방법</h4>
-    <p class="text-on-surface-variant text-[14px] leading-relaxed">과제를 한 뒤 늘 기한 내에 과제 검사 시스템에 응답해 주세요. 제출할 때 <b class="text-on-surface">자신의 오답을 기입</b>하게 되어 있으며, 이 오답을 분석하여 학생의 <b class="text-on-surface">강점과 약점을 파악</b>합니다. 과제 검사 <b class="text-on-surface">마지막에 나오는 화면</b>에 주목해 주세요.</p>
-
-    <h4 class="font-bold text-on-surface text-[15px] mt-6 mb-2">1차 · 2차 검사</h4>
-    <p class="text-on-surface-variant text-[14px] leading-relaxed">이 검사는 <b class="text-on-surface">1차 과제 검사</b>이며, 2차로 학원에서 <b class="text-on-surface">팀가경 조교쌤들이 교차 확인 검사</b>를 진행할 예정입니다. 교재는 언제나 가지고 다녀야 합니다.</p>
-
-    <p class="text-on-surface-variant text-[14px] leading-relaxed mt-6">가경T 단과 수업이 진행되는 동안 궁금한 것이 생기면 언제나 이 사이트에서 대부분 해결되며, 그래도 해결되지 않는 것은 카톡 채널로 연락 주세요.</p>
-
-    <div class="flex flex-col sm:flex-row gap-3 mt-6">
-      <a href="https://hanti.oreumyak.com/" class="flex-1 inline-flex items-center justify-center gap-1.5 bg-secondary text-on-secondary rounded-xl px-4 py-3 font-label-md font-bold text-[14px] hover:opacity-90 transition-all no-underline"><span class="material-symbols-outlined text-[18px]">&#xe9b2;</span>MEXX 관리 사이트</a>
-      <a href="https://pf.kakao.com/_xlgSXX" target="_blank" rel="noopener" class="flex-1 inline-flex items-center justify-center gap-1.5 bg-surface-container border border-outline-variant text-on-surface rounded-xl px-4 py-3 font-label-md font-bold text-[14px] hover:border-secondary transition-all no-underline"><span class="material-symbols-outlined text-[18px]">&#xe0cb;</span>김가경 국어 연구소 카톡 채널</a>
-    </div>
-  </div>
-</details>
-
-<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter">
-
-<a href="https://oreum1222.github.io/oreum-fassessment/" target="_blank" rel="noopener" class="fi crd-hover bg-surface-container-lowest border border-outline-variant rounded-2xl p-6 flex flex-col no-underline">
-<div class="w-12 h-12 bg-secondary-fixed text-secondary rounded-xl flex items-center justify-center mb-4"><span class="material-symbols-outlined">&#xea4a;</span></div>
-<h3 class="font-headline-md text-[18px] text-on-surface mb-1.5">학습 성향 진단</h3>
-<p class="font-body-md text-[14px] text-on-surface-variant leading-relaxed flex-grow">1~2분 만에 나에게 맞는 학습 방향과 추천 강좌를 확인합니다.</p>
-<span class="mt-4 inline-flex items-center gap-1 text-secondary font-label-md font-bold text-[14px]">진단 시작 <span class="material-symbols-outlined text-[18px]">&#xe5c8;</span></span>
-</a>
-
-<a href="https://oreum1222.github.io/homework/" target="_blank" rel="noopener" class="fi crd-hover bg-surface-container-lowest border border-outline-variant rounded-2xl p-6 flex flex-col no-underline">
-<div class="w-12 h-12 bg-secondary-fixed text-secondary rounded-xl flex items-center justify-center mb-4"><span class="material-symbols-outlined">&#xe862;</span></div>
-<h3 class="font-headline-md text-[18px] text-on-surface mb-1.5">과제 검사 시스템</h3>
-<p class="font-body-md text-[14px] text-on-surface-variant leading-relaxed flex-grow">매주 과제를 제출하고 오답 분석으로 강·약점을 확인합니다. 마감은 자신의 반 수업 시작 10분 뒤입니다.</p>
-<span class="mt-4 inline-flex items-center gap-1 text-secondary font-label-md font-bold text-[14px]">과제 검사 하러 가기 <span class="material-symbols-outlined text-[18px]">&#xe5c8;</span></span>
-</a>
-
-<a href="makeup.html" class="fi crd-hover bg-surface-container-lowest border border-outline-variant rounded-2xl p-6 flex flex-col no-underline">
-<div class="w-12 h-12 bg-secondary-fixed text-secondary rounded-xl flex items-center justify-center mb-4"><span class="material-symbols-outlined">&#xf06a;</span></div>
-<h3 class="font-headline-md text-[18px] text-on-surface mb-1.5">보강 영상 및 보강 자료</h3>
-<p class="font-body-md text-[14px] text-on-surface-variant leading-relaxed flex-grow">결석한 회차의 강의 영상과 보강 자료를 확인할 수 있습니다. 🔒 비밀번호가 필요합니다.</p>
-<span class="mt-4 inline-flex items-center gap-1 text-secondary font-label-md font-bold text-[14px]">보강 자료 보기 <span class="material-symbols-outlined text-[18px]">&#xe5c8;</span></span>
-</a>
-
-<a href="https://pf.kakao.com/_xlgSXX/chat" target="_blank" rel="noopener" class="fi crd-hover bg-surface-container-lowest border border-outline-variant rounded-2xl p-6 flex flex-col no-underline">
-<div class="w-12 h-12 bg-secondary-fixed text-secondary rounded-xl flex items-center justify-center mb-4"><span class="material-symbols-outlined">&#xf0e2;</span></div>
-<h3 class="font-headline-md text-[18px] text-on-surface mb-1.5">보강 신청 · 질의응답</h3>
-<p class="font-body-md text-[14px] text-on-surface-variant leading-relaxed flex-grow">보강 신청과 질의응답은 카카오톡 채널로, 수업 전후로 가경T·조교팀에게 상시 문의할 수 있습니다.</p>
-<span class="mt-4 inline-flex items-center gap-1 text-secondary font-label-md font-bold text-[14px]">카카오톡 문의 <span class="material-symbols-outlined text-[18px]">&#xe5c8;</span></span>
-</a>
-
-<a href="https://oreum1222.github.io/oreum-study/mexx-go1d.html?v=1784396130686" target="_blank" rel="noopener" class="fi crd-hover bg-surface-container-lowest border border-outline-variant rounded-2xl p-6 flex flex-col no-underline">
-<div class="w-12 h-12 bg-secondary-fixed text-secondary rounded-xl flex items-center justify-center mb-4"><span class="material-symbols-outlined">&#xf04c;</span></div>
-<h3 class="font-headline-md text-[18px] text-on-surface mb-1.5">복습 시험 시스템</h3>
-<p class="font-body-md text-[14px] text-on-surface-variant leading-relaxed flex-grow">수업에서 배운 내용을 복습 시험으로 점검하고 취약한 부분을 확인합니다.</p>
-<span class="mt-4 inline-flex items-center gap-1 text-secondary font-label-md font-bold text-[14px]">복습 시험 보기 <span class="material-symbols-outlined text-[18px]">&#xe5c8;</span></span>
-</a>
-
-<a href="library.html" class="fi crd-hover bg-surface-container-lowest border border-outline-variant rounded-2xl p-6 flex flex-col no-underline">
-<div class="w-12 h-12 bg-secondary-fixed text-secondary rounded-xl flex items-center justify-center mb-4"><span class="material-symbols-outlined">&#xe2c8;</span></div>
-<h3 class="font-headline-md text-[18px] text-on-surface mb-1.5">학습 자료실</h3>
-<p class="font-body-md text-[14px] text-on-surface-variant leading-relaxed flex-grow">워크북 해설·프린트·보충 자료를 정리한 수강생 전용 게시판입니다. 🔒 비밀번호가 필요합니다.</p>
-<span class="mt-4 inline-flex items-center gap-1 text-secondary font-label-md font-bold text-[14px]">자료실 열기 <span class="material-symbols-outlined text-[18px]">&#xe5c8;</span></span>
-</a>
-
+</div></main>
+<nav class="vbot" aria-label="수강생 메뉴"><a href="#week" data-g="week">이번 주</a><a href="#month" data-g="month">이번 달</a><a href="#library" data-g="library">자료실</a><a href="https://oreum1222.github.io/homework/" target="_blank" rel="noopener">과제 검사</a></nav>
 </div>
-
-<a href="courses.html" class="fi crd-hover bg-surface-container-lowest border border-outline-variant rounded-2xl px-6 py-5 mt-gutter flex items-center gap-4 no-underline">
-<div class="w-11 h-11 bg-secondary-fixed text-secondary rounded-xl flex items-center justify-center shrink-0"><span class="material-symbols-outlined">&#xebcc;</span></div>
-<div class="flex-grow min-w-0">
-<h3 class="font-headline-md text-[17px] text-on-surface">강의 시간표 · 개강일</h3>
-<p class="font-body-md text-[13.5px] text-on-surface-variant mt-0.5">수강 중인 강좌의 시간·회차·커리큘럼과 개강일을 확인합니다.</p>
-</div>
-<span class="shrink-0 inline-flex items-center gap-1 text-secondary font-label-md font-bold text-[14px] whitespace-nowrap"><span class="hidden sm:inline">강좌 보기</span> <span class="material-symbols-outlined text-[18px]">&#xe5c8;</span></span>
-</a>
-<p class="text-center text-on-surface-variant text-[13px] mt-10">※ 일부 항목은 준비 중입니다. 문의는 카카오톡 채널로 편하게 남겨주세요.</p>
-
-<!-- 숙제 달력 -->
-<style>
-  .hwc-week{border:1px solid rgb(var(--c-outline-variant));border-radius:14px;overflow:hidden;background:rgb(var(--c-surface-container-lowest));}
-  .hwc-week.now{border-color:rgba(237,237,234,.55);box-shadow:0 0 0 1px rgba(237,237,234,.25);}
-  .hwc-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 16px;background:rgb(var(--c-surface-container));border-bottom:1px solid rgb(var(--c-outline-variant));}
-  .hwc-body{display:grid;}
-  .hwc-cell{padding:14px 16px;border-top:3px solid transparent;}
-  .hwc-cell + .hwc-cell{border-left:1px solid rgb(var(--c-outline-variant));}
-  .hwc-cell.g-go1{border-top-color:#ededea;}
-  .hwc-cell.g-go2{border-top-color:rgb(var(--c-secondary));}
-  .hwc-badge{flex-shrink:0;min-width:40px;text-align:center;font-weight:800;font-size:12px;border-radius:8px;padding:5px 8px;line-height:1;}
-  .b-go1{background:linear-gradient(135deg,#ededea,#ededea);color:#1c1e23;}
-  .b-go2{background:rgb(var(--c-secondary));color:rgb(var(--c-on-secondary));}
-  .hwc-pg{display:flex;align-items:center;gap:2px;width:fit-content;margin-top:7px;font-size:11px;font-weight:700;padding:2px 6px;border-radius:6px;white-space:nowrap;}
-  .hwc-cell.g-go1 .hwc-pg{background:rgba(237,237,234,.14);color:#ededea;}
-  .hwc-cell.g-go2 .hwc-pg{background:rgba(237,237,234,.13);color:rgb(var(--c-secondary));}
-  .hwc-sub{display:block;font-size:11px;font-weight:800;letter-spacing:.02em;margin-bottom:2px;}
-  .hwc-cell.g-go1 .hwc-sub{color:#ededea;}
-  .hwc-cell.g-go2 .hwc-sub{color:rgb(var(--c-secondary));}
-  .hwc-part + .hwc-part{margin-top:11px;padding-top:11px;border-top:1px dashed rgb(var(--c-outline-variant));}
-  .hwc-group{display:flex;align-items:center;gap:9px;margin-bottom:13px;}
-  .hwc-group .tag{font-size:12px;font-weight:800;letter-spacing:.04em;padding:4px 12px;border-radius:20px;flex-shrink:0;}
-  .hwc-group .tag.dan{background:rgb(var(--c-secondary-fixed));color:rgb(var(--c-secondary));}
-  .hwc-group .tag.jong{background:rgba(237,237,234,.16);color:#ededea;}
-  .hwc-group .meta{font-size:12px;color:rgb(var(--c-on-surface-variant));}
-  .hwc-group .line{flex-grow:1;height:1px;background:rgb(var(--c-outline-variant));}
-  .jt-wrap{border:1px solid rgb(var(--c-outline-variant));border-radius:12px;overflow:hidden;margin-bottom:12px;background:rgb(var(--c-surface-container-lowest));}
-  .jt-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 14px;background:rgb(var(--c-surface-container));border-bottom:1px solid rgb(var(--c-outline-variant));}
-  .jt-badge{font-size:11px;font-weight:800;border-radius:7px;padding:3px 8px;flex-shrink:0;}
-  .jb-h1{background:linear-gradient(135deg,#ededea,#ededea);color:#1c1e23;}
-  .jb-m3{background:#ededea;color:#fff;}
-  .jt table{width:100%;border-collapse:collapse;}
-  .jt th{background:rgb(var(--c-surface-container-low));color:rgb(var(--c-on-surface-variant));font-size:11.5px;font-weight:700;text-align:left;padding:7px 13px;}
-  .jt td{padding:10px 13px;border-top:1px solid rgb(var(--c-outline-variant));font-size:13px;color:rgb(var(--c-on-surface));vertical-align:top;line-height:1.5;}
-  .jt td.wk{font-weight:800;white-space:nowrap;}
-  .jt td.due{white-space:nowrap;color:rgb(var(--c-on-surface-variant));font-weight:600;font-size:12.5px;}
-  .jt .kx{color:rgb(var(--c-secondary));font-weight:700;}
-  .jt .gi{display:inline-block;font-size:10.5px;font-weight:700;color:#ededea;background:rgba(237,237,234,.14);border-radius:5px;padding:1px 6px;margin-left:3px;white-space:nowrap;}
-  .jt-note{font-size:11.5px;color:rgb(var(--c-on-surface-variant));padding:9px 13px 11px;border-top:1px dashed rgb(var(--c-outline-variant));line-height:1.5;}
-</style>
-<section class="mt-20" id="hwc-section">
-  <div class="text-center mb-9">
-    <span class="inline-flex items-center gap-2 bg-secondary-fixed/60 text-secondary border border-secondary/25 px-3 py-1 rounded-full mb-3"><span class="material-symbols-outlined text-[16px]">&#xebcc;</span><span class="font-label-sm text-label-sm uppercase tracking-wider font-semibold">숙제 달력</span></span>
-    <h2 class="font-headline-lg text-[26px] md:text-[30px] font-bold text-on-surface tracking-tight">숙제 달력</h2>
-    <p class="text-on-surface-variant text-[14px] mt-2">수업별 주차 과제입니다. 과제 검사 시스템과 자동으로 연동됩니다.</p>
-  </div>
-  <div class="max-w-2xl mx-auto flex flex-col gap-9" id="hwc-courses">
-    <p class="text-center text-on-surface-variant text-[13px] py-10" id="hwc-loading">과제 일정을 불러오는 중…</p>
-  </div>
-  <p class="text-on-surface-variant text-[12px] mt-6 text-center">※ 과제 완료 후 마감 전까지 과제 검사 시스템에 응답해 주세요.</p>
-</section>
-<script>
-  /* 숙제 달력 — 과제 검사 시스템(oreum1222.github.io/homework)의 courses.js를 라이브로 읽어 렌더링 */
-  (function(){
-    var box=document.getElementById('hwc-courses');
-    function esc(s){return String(s==null?'':s).replace(/[&<>]/g,function(m){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[m];});}
-    function fail(){ box.innerHTML='<p class="text-center text-on-surface-variant text-[13px] py-10">과제 일정을 불러오지 못했습니다. 잠시 후 다시 시도하거나 카카오톡 채널로 문의해 주세요.</p>'; }
-    function render(){
-      var all=(window.COURSE_LIST||[]).filter(function(c){return c.academy==='hanti';});
-      if(!all.length){ box.innerHTML='<p class="text-center text-on-surface-variant text-[13px] py-10">현재 등록된 과제가 없습니다. 문의는 카카오톡 채널로 남겨주세요.</p>'; return; }
-      box.innerHTML=all.map(function(c){
-        var weeks=(c.weeks||[]).filter(function(w){return w.status!=='tentative';});
-        var rows=weeks.map(function(w){
-          var wklabel=w.tag?w.tag:(w.week+'주차');
-          var due=w.date||'상시';
-          var task=String(w.label||'').replace(/^\s*\d+주차에\s*한\s*숙제\s*검사\s*[·.]?\s*/,'').replace(/^\s*\d+주차\s*[·.]?\s*/,'');
-          if(!task) task=w.area||'';
-          return '<div class="hwc-week"><div class="hwc-head">'
-            +'<span class="font-bold text-on-surface text-[15px]">'+esc(wklabel)+'</span>'
-            +'<span class="inline-flex items-center gap-1 text-on-surface-variant text-[13px] font-semibold whitespace-nowrap"><span class="material-symbols-outlined text-[16px]">&#xe878;</span>'+esc(due)+'</span></div>'
-            +'<div class="hwc-cell g-go2"><div class="text-on-surface text-[14px] leading-relaxed font-medium">'+esc(task)
-            +(w.area?' <span class="hwc-pg"><span class="material-symbols-outlined text-[12px]">&#xea19;</span>'+esc(w.area)+'</span>':'')+'</div></div></div>';
-        }).join('');
-        return '<div><div class="hwc-group"><span class="tag dan">'+esc(c.period||'단과')+'</span><span class="meta">'+esc((c.grade?c.grade+' · ':'')+ (c.name||''))+'</span><span class="line"></span></div>'
-          +'<div class="flex flex-col gap-3">'+(rows||'<p class="text-on-surface-variant text-[13px]">등록된 주차가 없습니다.</p>')+'</div></div>';
-      }).join('');
-    }
-    var s=document.createElement('script');
-    s.src='https://oreum1222.github.io/homework/data/courses.js?v='+Date.now();
-    s.onload=render; s.onerror=fail;
-    document.body.appendChild(s);
-  })();
-</script>
-</main>
 
 <footer class="w-full bg-background border-t border-outline-variant">
 <div class="py-10 px-margin-desktop max-w-container-max mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
@@ -307,7 +136,6 @@
 <script>
   function toggleTheme(){var d=document.documentElement,light=d.classList.toggle('light');d.classList.toggle('dark',!light);try{localStorage.setItem('mexx-theme',light?'light':'dark');}catch(e){}var ic=document.getElementById('theme-icon');if(ic)ic.textContent=light?'\ue51c':'\ue518';var lb=document.getElementById('theme-label');if(lb)lb.textContent=light?'어두운 화면 버전':'밝은 화면 버전';var m=document.querySelector('meta[name=theme-color]');if(m)m.content=light?'#f6f8fc':'#0a0c10';}
   (function(){var nav=document.querySelector('nav');if(!nav)return;var kakao=nav.querySelector('a[href*="pf.kakao.com"]');var light=document.documentElement.classList.contains('light');var btn=document.createElement('button');btn.id='theme-toggle';btn.setAttribute('aria-label','다크/라이트 모드 전환');btn.title='다크/라이트 전환';btn.className='h-10 px-3 rounded-lg border border-outline-variant text-on-surface-variant hover:text-secondary hover:border-secondary transition-colors flex items-center gap-1.5 shrink-0';btn.innerHTML='<span class="material-symbols-outlined text-[20px]" id="theme-icon">'+(light?'\ue51c':'\ue518')+'</span><span id="theme-label" class="hidden sm:inline font-label-md text-label-md font-bold whitespace-nowrap">'+(light?'어두운 화면 버전':'밝은 화면 버전')+'</span>';btn.onclick=toggleTheme;if(kakao&&kakao.parentElement){kakao.parentElement.insertBefore(btn,kakao);}else{nav.appendChild(btn);}})();
-  const o=new IntersectionObserver(es=>{es.forEach((e,i)=>{e.isIntersecting&&(setTimeout(()=>e.target.classList.add('v'),i*60),o.unobserve(e.target))})},{threshold:.1});
-  document.querySelectorAll('.fi').forEach(e=>o.observe(e));
 </script>
+<script src="students-view.js?v=1"></script>
 </body></html>

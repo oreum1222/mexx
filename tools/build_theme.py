@@ -6,7 +6,7 @@
 import re, os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PAGES = ['index', '404', 'benefits', 'finder', 'course', 'courses', 'students', 'teacher',
-         'library', 'library-post', 'makeup']
+         'library-post', 'makeup']
 P = 'html[data-theme="winter-navy"]'
 NAVY = (24, 38, 61); LIGHT = (255, 255, 255)
 def lum(c): return (0.2126*c[0] + 0.7152*c[1] + 0.0722*c[2]) / 255

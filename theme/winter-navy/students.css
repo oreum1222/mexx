@@ -1,17 +1,6 @@
 /* 윈터 네이비: students.html 의 색만 바꾼다. tools/build_theme.py 가 만든 파일이므로 직접 고치지 말 것. */
-html[data-theme="winter-navy"] .crd-hover:hover{border-color:rgba(24,38,61,0.418);box-shadow:0 16px 38px rgba(24,38,61,0.15),0 0 0 1px rgba(24,38,61,0.11)}
 
 
-html[data-theme="winter-navy"] .hwc-week.now{border-color:rgba(24,38,61,0.605);box-shadow:0 0 0 1px rgba(24,38,61,0.275)}
-html[data-theme="winter-navy"] .hwc-cell.g-go1{border-top-color:#29364b}
-html[data-theme="winter-navy"] .b-go1{background:linear-gradient(135deg,#29364b,#29364b);color:#e4e6e8}
-html[data-theme="winter-navy"] .hwc-cell.g-go1 .hwc-pg{background:rgba(24,38,61,0.154);color:#29364b}
-html[data-theme="winter-navy"] .hwc-cell.g-go2 .hwc-pg{background:rgba(24,38,61,0.143)}
-html[data-theme="winter-navy"] .hwc-cell.g-go1 .hwc-sub{color:#29364b}
-html[data-theme="winter-navy"] .hwc-group .tag.jong{background:rgba(24,38,61,0.176);color:#29364b}
-html[data-theme="winter-navy"] .jb-h1{background:linear-gradient(135deg,#29364b,#29364b);color:#e4e6e8}
-html[data-theme="winter-navy"] .jb-m3{background:#29364b;color:#18263d}
-html[data-theme="winter-navy"] .jt .gi{color:#29364b;background:rgba(24,38,61,0.154)}
 /* ---- 공통 손질 ---- */
 html[data-theme="winter-navy"]{--bg:#e9eef5;--ink:#18263d;--muted:#58606c;--accent:#18263d;--line:rgba(24,38,61,.13);--card:#ffffff;--card2:#f4f7fb;}
 html[data-theme="winter-navy"] body{background:linear-gradient(180deg,#eef2f8 0%,#e9eef5 40%,#e3eaf3 100%);}
