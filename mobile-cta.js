@@ -6,10 +6,12 @@
     '.mcta{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:60;' +
     'transform:translate(-50%,140%);transition:transform .35s cubic-bezier(.2,.8,.2,1);' +
     'display:flex;align-items:center;gap:8px;padding:13px 22px;border-radius:999px;' +
-    'background:#FEE500;color:#191600;font:700 15px/1 "Noto Sans KR",sans-serif;text-decoration:none;' +
+    'background:#f3f3f0;color:#0a0a0a;border:1px solid transparent;font:700 15px/1 "Noto Sans KR",sans-serif;text-decoration:none;' +
     'box-shadow:0 10px 30px rgba(0,0,0,.35);white-space:nowrap}' +
     '.mcta.on{transform:translate(-50%,0)}' +
+    'html[data-theme="winter-navy"] .mcta{background:#18263d;color:#fff;border-color:rgba(207,220,235,.28);box-shadow:0 10px 26px rgba(24,38,61,.32)}' +
     '.mcta svg{width:18px;height:18px;flex:none}' +
+    'html[data-theme="winter-navy"] .mcta svg{color:#cfdceb}' +
     '@media (min-width:768px){.mcta{display:none}}' +
     '@media (prefers-reduced-motion:reduce){.mcta{transition:none}}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
