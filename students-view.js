@@ -2,16 +2,17 @@
    종강한 반(archived)은 저절로 빠지고, 새 반을 등록하면 저절로 나온다. 아래 표는 이 사이트에서 부르는 이름과 수업 시간만 정한다. */
 (function(){
   var HW='https://oreum1222.github.io/homework/';
-  // 반 번호: [이 사이트의 강좌 이름, 요일, 시작, 끝, {휴강일: 까닭}]
+  // 반 번호: [이 사이트의 강좌 이름, 요일, 시작, 끝, {휴강일: 까닭}, 수업 전날 밤 마감 시각]
+  // 마지막 칸이 있으면 수업 전날 그 시각에 마감하고, 없으면 수업 시작 10분 뒤에 마감한다.
   var CLASS={
-    'y27-mexx-hwaeon':['국문법 특강','일','10:00','13:30',{'2027-02-07':'설 연휴'}],
+    'y27-mexx-hwaeon':['국문법 특강','일','10:00','13:30',{'2027-02-07':'설 연휴'},'23:50'],
     'y27-mexx-h2-suneung':['첫 수능 국어','일','14:00','17:30',{'2027-02-07':'설 연휴'}],
-    'y27-mexx-winter-hwaeon':['화법과 언어','월','09:00','12:30',{}]
+    'y27-mexx-winter-hwaeon':['화법과 언어','월','09:00','12:30',{},'23:50']
   };
   // 고1, 고2 학평 예정일
   var EXAMS=[['2027-03-24','3월 학평'],['2027-06-02','6월 학평'],['2027-08-25','8월 학평'],['2027-10-19','10월 학평']];
   var SYS=[['과제 검사','숙제 오답 입력과 약점 분석',HW],['학습 성향 진단','1~2분, 나에게 맞는 학습 방향','https://oreum1222.github.io/oreum-fassessment/']];
-  var KAKAO='https://pf.kakao.com/_xlgSXX/chat',LATE=10; // 과제 마감은 수업 시작 10분 뒤
+  var KAKAO='https://pf.kakao.com/_xlgSXX/chat',LATE=10; // 따로 정하지 않은 반의 과제 마감은 수업 시작 10분 뒤
 
   var $=function(s){return document.querySelector(s)},all=function(s){return [].slice.call(document.querySelectorAll(s))};
   var esc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
@@ -29,15 +30,16 @@
   function norm(c){
     var m=CLASS[c.id],p=String(c.period||'').match(/([일월화수목금토])(?:\s+(\d{1,2}:\d{2}))?\s*$/)||[];
     var o={id:c.id,sys:c.name,name:m?m[0]:c.name,day:m?m[1]:p[1]||'',s:m?m[2]:p[2]||'',e:m?m[3]:'',off:m?m[4]:{}};
+    o.eve=!!(m&&m[5]);o.cut=o.eve?m[5]:o.s?plus(o.s,LATE):'';
     if(!o.e)o.e=o.s?plus(o.s,210):'18:00';
     o.weeks=(c.weeks||[]).filter(function(w){return w.releaseDate}).map(function(w){
       var q=String(w.date||'').match(/^(\d+)\/(\d+)/),y=+w.releaseDate.slice(0,4),due=null;
-      if(q){if(+q[1]<+w.releaseDate.slice(5,7))y++;due=y+'-'+p2(q[1])+'-'+p2(q[2])}
-      return {n:w.week,cls:w.releaseDate,due:due,dueText:w.date||'',topic:String(w.label||'').replace(/^\s*\d+주차\s*[·.,]?\s*/,'')||w.area||'',file:w.file,ready:w.status!=='tentative'}
+      if(q){if(+q[1]<+w.releaseDate.slice(5,7))y++;due=y+'-'+p2(q[1])+'-'+p2(q[2]);if(o.eve)due=add(due,-1)}
+      return {n:w.week,cls:w.releaseDate,due:due,dueText:w.date||'',topic:String(w.label||'').replace(/^\s*\d+주차\s*[·.,]?\s*/,'')||w.area||'',file:w.file,plan:w.plan||[],ready:w.status!=='tentative'}
     }).sort(function(a,b){return a.cls<b.cls?-1:1});
     return o}
   var began=function(w){return now()>=D(w.cls,C.e)},open=function(w){return w.ready&&began(w)};
-  var limit=function(w){return w.due?mdw(w.due)+(C.s?' '+plus(C.s,LATE):''):w.dueText||'수업 때 안내'};
+  var limit=function(w){return w.due?mdw(w.due)+(C.cut?' '+C.cut:''):w.dueText||'수업 때 안내'};
   var time=function(){return C.s?C.day+' '+C.s+'~'+C.e:C.day};
 
   // 숙제 쪽수는 주차 파일 앞부분에만 있다. 큰 파일을 다 받지 않고 그 줄이 나오면 멈춘다.
@@ -59,7 +61,7 @@
     var W=C.weeks,last=-1;W.forEach(function(w,i){if(began(w))last=i});
     var pre=last<0,i=cur===null?last:W.findIndex(function(w){return w.n===cur});if(i<0||i>last)i=last;
     var w=W[pre?0:i],isLast=i===last,h='';
-    var end=w.due?C.s?plus(C.s,LATE):'23:59':'',over=w.due&&now()>D(w.due,end),t=today();
+    var end=w.due?C.cut||'23:59':'',over=w.due&&now()>D(w.due,end),t=today();
     var big=pre?['첫 수업까지',dd(gap(w.cls,t)),mdw(w.cls)+(C.s?' '+C.s:'')]:!w.due?['마감','안내 예정',esc(w.dueText)]:over?['마감','지남',limit(w)]:['마감까지',dd(gap(w.due,t)),limit(w)];
     var strip='',z=w.due||add(w.cls,7);
     for(var k=w.cls;k<=z;k=add(k,1)){var cl=k===w.cls,du=k===w.due,of=C.off[k];
@@ -73,11 +75,12 @@
     else if(d===null){title='과제 범위';note='불러오는 중입니다.'}
     else if(!d.r){title=esc(w.topic);note='자세한 범위는 과제 검사에서 볼 수 있습니다.'}
     else{title=esc(d.r);tag=d.c?'<span class="tag">'+d.c+'</span>':'';note=esc(d.x)}
+    var days=open(w)&&w.plan.length?'<ol class="days" aria-label="요일별 분량">'+w.plan.map(function(x,n){return '<li'+(add(w.cls,n+1)===t?' class="now" aria-current="date"':'')+'><small>'+esc(x[0])+'</small><b>'+esc(x[1])+'</b><span>'+esc(x[2])+'</span></li>'}).join('')+'</ol>':'';
     var act=pre||!w.ready?'':'<div class="hw-b"><a class="go" href="'+HW+'" target="_blank" rel="noopener">과제 검사 하러 가기</a><span class="sub">‘'+esc(C.sys)+'’, '+w.n+'주차를 고르세요.</span></div>';
-    h+='<div class="row"><div class="card hw num"><span class="eb">'+(isLast?'이번 주 과제':w.n+'주차 과제')+'</span><div class="hw-t"><h2>'+title+'</h2>'+tag+'</div>'+(note?'<p class="sub">'+note+'</p>':'')+act+
+    h+='<div class="row"><div class="card hw num"><span class="eb">'+(isLast?'이번 주 과제':w.n+'주차 과제')+'</span><div class="hw-t"><h2>'+title+'</h2>'+tag+'</div>'+(note?'<p class="sub">'+note+'</p>':'')+days+act+
       '<ol class="steps"><li><i>01</i><b>수업 뒤, 새 과제</b><span>이 자리에서 범위를 확인합니다.</span></li><li><i>02</i><b>마감 전, 오답 입력</b><span>채점하고 틀린 문항을 과제 검사에 입력합니다.</span></li><li><i>03</i><b>수업 날, 교재 확인</b><span>팀가경 조교쌤이 교재를 보고 한 번 더 확인합니다.</span></li></ol></div>'+
       '<div class="card links"><h2>학습 시스템</h2>'+SYS.map(link).join('')+'</div></div>';
-    h+='<div class="row half"><div class="card"><h2>과제 검사 <em>안내</em></h2><dl class="kv num"><dt>마감</dt><dd>'+(C.s?'<b>매주 '+C.day+'요일 '+plus(C.s,LATE)+'</b>, ':'')+'수업 시작 '+LATE+'분 뒤입니다. 안내 문자가 없어도 매주 같습니다.</dd><dt>늦은 제출</dt><dd>마감이 지나면 과제 제출로 인정되지 않습니다.</dd><dt>결과</dt><dd>입력한 오답으로 강점과 약점을 분석합니다. 마지막 화면을 꼭 확인하세요.</dd><dt>준비물</dt><dd>교재는 언제나 가지고 다닙니다.</dd></dl></div>'+
+    h+='<div class="row half"><div class="card"><h2>과제 검사 <em>안내</em></h2><dl class="kv num"><dt>마감</dt><dd>'+(C.s?'<b>매주 '+(C.eve?'월화수목금토일'['화수목금토일월'.indexOf(C.day)]:C.day)+'요일 '+C.cut+'</b>, ':'')+(C.eve?'수업 전날 밤입니다.':'수업 시작 '+LATE+'분 뒤입니다.')+' 안내 문자가 없어도 매주 같습니다.</dd><dt>늦은 제출</dt><dd>마감이 지나면 과제 제출로 인정되지 않습니다.</dd><dt>결과</dt><dd>입력한 오답으로 강점과 약점을 분석합니다. 마지막 화면을 꼭 확인하세요.</dd><dt>준비물</dt><dd>교재는 언제나 가지고 다닙니다.</dd></dl></div>'+
       '<div class="card links"><h2>결석과 <em>질문</em></h2>'+[['보강 영상과 보강 자료','결석한 회차의 강의 영상과 자료, 비밀번호 필요','makeup.html'],['보강 신청과 질의응답','카카오톡 채널에서 가경T와 조교팀이 답합니다.',KAKAO],['강의 시간표와 커리큘럼','강좌별 시간, 회차, 개강일','courses.html']].map(link).join('')+'</div></div>';
     $('#v-week').innerHTML=h;
     var mv=function(id,k){var b=$('#'+id);if(b)b.onclick=function(){cur=W[i+k].n===W[last].n?null:W[i+k].n;week(id)}};mv('pw',-1);mv('nw',1);
@@ -101,7 +104,7 @@
     $('#grid').innerHTML=h;all('.d').forEach(function(b){b.onclick=function(){sel=b.dataset.k;cal(1)}});if(foc)$('.d[data-k="'+sel+'"]').focus();
     var t='<h2>'+mdw(sel)+'</h2>',n=0,put=function(a,b){t+='<p><b>'+a+'</b>'+b+'</p>';n++};
     EXAMS.forEach(function(x){if(x[0]===sel)put('시험',x[1]+' (예정일)')});if(C.off[sel])put('휴강',C.off[sel]);
-    C.weeks.forEach(function(w){if(w.due===sel)put('과제 마감',w.n+'주차 과제'+(C.s?', '+plus(C.s,LATE)+'까지':''))});
+    C.weeks.forEach(function(w){if(w.due===sel)put('과제 마감',w.n+'주차 과제'+(C.cut?', '+C.cut+'까지':''))});
     C.weeks.forEach(function(w){if(w.cls===sel){put('수업',w.n+'주차'+(C.s?', '+C.s+'~'+C.e:'')+'<br>'+esc(w.topic));put('새 과제',range(w)?esc(range(w)):began(w)?'수업 때 안내한 내용이 먼저입니다.':'수업 뒤에 올라옵니다.')}});
     C.weeks.forEach(function(w){var q=doing(w);if(q[0]<=sel&&sel<=q[1])put('하는 중인 과제',w.n+'주차'+(range(w)?', '+esc(range(w)):'')+'<br><span class="sub">마감 '+esc(limit(w))+'</span>')});
     if(!n)t+='<p class="sub">등록된 일정이 없습니다.</p>';$('#day').innerHTML=t}
@@ -109,7 +112,7 @@
     var W=C.weeks,k=ym[0]+'-'+p2(ym[1]+1),mi=function(s){return +s.slice(0,4)*12+ +s.slice(5,7)-1},v=ym[0]*12+ym[1],t=today();
     if(!sel||sel.slice(0,7)!==k){var ev=[];for(var x=k+'-01';x.slice(0,7)===k;x=add(x,1))if(tags(x).length)ev.push(x);sel=t.slice(0,7)===k&&(tags(t).length||W.some(function(w){var q=doing(w);return q[0]<=t&&t<=q[1]}))?t:ev.filter(function(x){return x>=t})[0]||ev[0]||k+'-01'}
     cal();$('#pm').disabled=v<=Math.min(mi(W[0].cls),mi(t));$('#nm').disabled=v>=Math.max(mi(W[W.length-1].due||W[W.length-1].cls),mi(t));
-    var up=[],e=exam(),nx=nextClass(),du=W.filter(function(w){return began(w)&&w.due&&now()<=D(w.due,C.s?plus(C.s,LATE):'23:59')})[0];
+    var up=[],e=exam(),nx=nextClass(),du=W.filter(function(w){return began(w)&&w.due&&now()<=D(w.due,C.cut||'23:59')})[0];
     if(du)up.push([du.due,du.n+'주차 과제 마감']);if(nx)up.push([nx.cls,nx.n+'주차 수업']);
     Object.keys(C.off).forEach(function(d){if(d>=t)up.push([d,C.off[d]+' 휴강'])});if(e)up.push([e[0],e[1]]);
     up.sort(function(a,b){return a[0]<b[0]?-1:a[0]>b[0]?1:0});
@@ -165,6 +168,6 @@
     $('#pick').style.visibility=v==='library'?'hidden':'';$('.subbar').classList.toggle('nopick',v==='library');scrollTo({top:0,behavior:'instant'})}
   addEventListener('hashchange',go);go();get();
   // 날짜가 바뀌거나 수업이 끝나는 때를 따라간다. 지난 주차를 보고 있으면 그대로 둔다.
-  var stamp=function(){return C?today()+C.weeks.filter(began).length+C.weeks.filter(function(w){return w.due&&now()>D(w.due,C.s?plus(C.s,LATE):'23:59')}).length:''},was='';
+  var stamp=function(){return C?today()+C.weeks.filter(began).length+C.weeks.filter(function(w){return w.due&&now()>D(w.due,C.cut||'23:59')}).length:''},was='';
   setInterval(function(){var s=stamp();if(was&&s!==was)draw();was=s},30000);
 })();

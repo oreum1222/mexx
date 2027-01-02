@@ -72,7 +72,7 @@
 </style>
 <script src="analytics.js" defer></script>
 <link rel="stylesheet" href="theme/winter-navy/students.css?v=2">
-<link rel="stylesheet" href="students-view.css?v=1">
+<link rel="stylesheet" href="students-view.css?v=2">
 </head>
 <body class="bg-background text-on-surface font-body-md" style="word-break:keep-all;overflow-wrap:break-word">
 <!-- Nav -->
@@ -136,5 +136,5 @@
   function toggleTheme(){var d=document.documentElement,light=d.classList.toggle('light');d.classList.toggle('dark',!light);try{localStorage.setItem('mexx-theme',light?'light':'dark');}catch(e){}var ic=document.getElementById('theme-icon');if(ic)ic.textContent=light?'\ue51c':'\ue518';var lb=document.getElementById('theme-label');if(lb)lb.textContent=light?'어두운 화면 버전':'밝은 화면 버전';var m=document.querySelector('meta[name=theme-color]');if(m)m.content=light?'#f6f8fc':'#0a0c10';}
   (function(){var nav=document.querySelector('nav');if(!nav)return;var kakao=nav.querySelector('a[href*="pf.kakao.com"]');var light=document.documentElement.classList.contains('light');var btn=document.createElement('button');btn.id='theme-toggle';btn.setAttribute('aria-label','다크/라이트 모드 전환');btn.title='다크/라이트 전환';btn.className='h-10 px-3 rounded-lg border border-outline-variant text-on-surface-variant hover:text-secondary hover:border-secondary transition-colors flex items-center gap-1.5 shrink-0';btn.innerHTML='<span class="material-symbols-outlined text-[20px]" id="theme-icon">'+(light?'\ue51c':'\ue518')+'</span><span id="theme-label" class="hidden sm:inline font-label-md text-label-md font-bold whitespace-nowrap">'+(light?'어두운 화면 버전':'밝은 화면 버전')+'</span>';btn.onclick=toggleTheme;if(kakao&&kakao.parentElement){kakao.parentElement.insertBefore(btn,kakao);}else{nav.appendChild(btn);}})();
 </script>
-<script src="students-view.js?v=1"></script>
+<script src="students-view.js?v=2"></script>
 </body></html>
